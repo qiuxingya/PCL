@@ -1177,7 +1177,13 @@ Public Module ModDownload
         Dim Urls As New List(Of (Url As String, Timeout As Integer))
         Dim McimUrl As String = DlSourceModGet(Url)
         If McimUrl <> Url Then
-            Select Case Settings.Get(Of Integer)("ToolDownloadMod")
+            If Url.Contains("api.curseforge.com") AndAlso String.IsNullOrEmpty(CurseForgeAPIKey) Then
+                '未配置 CurseForge API Key 时官方接口必然返回 403，直接优先走 MCIM 镜像
+                Urls.Add((McimUrl, 10))
+                Urls.Add((McimUrl, 20))
+                Urls.Add((Url, 15))
+            Else
+                Select Case Settings.Get(Of Integer)("ToolDownloadMod")
                 Case 0
                     Urls.Add((McimUrl, 10))
                     Urls.Add((McimUrl, 10))
@@ -1191,7 +1197,8 @@ Public Module ModDownload
                     Urls.Add((Url, If(Url.Contains("modrinth"), 20, 10)))
                     Urls.Add((Url, 30))
                     Urls.Add((McimUrl, 30))
-            End Select
+                End Select
+            End If
         Else
             Urls.Add((Url, If(Url.Contains("modrinth"), 20, 10)))
             Urls.Add((Url, 30))

@@ -11,6 +11,15 @@
 
 <br/>
 
+### 本分支修改说明
+基于上游 2.99.0.0（`abd14b8`）修改，恢复并优化下载体验：
+- **恢复 Minecraft 下载**：将 `ModSecret.vb` 中的 `RestrictMcDownload` 改为 `False`，恢复原版下载页、整合包安装、版本组件修改与相关入口。
+- **内置微软登录 ClientId**：`OAuthClientId` 在未设置环境变量 `PCL_MS_CLIENT_ID` 时默认使用 Prism Launcher 的公开 ClientId，可直接通过微软 Device Code 流程登录（设置环境变量仍可覆盖）。
+- **CurseForge 镜像优先**：在未配置 `CurseForgeAPIKey` 时，`DlModRequest` 直接优先请求 MCIM 镜像（`mod.mcimirror.top/curseforge`），不再先尝试注定返回 403 的官方 API；文件本体下载保留官方 CDN 与镜像双重候选。
+- 开源构建未内置自动更新功能，不会被官方新版覆盖。
+
+<br/>
+
 ### 相关资源
 - [PCL 下载](https://meloong.com/pcl)：下载可免费使用的正式版 PCL！
 - [PCL 功能投票](https://github.com/Meloong-Git/PCL/discussions/2)：来参加投票吧，开发者会优先处理票数较高的项目！
